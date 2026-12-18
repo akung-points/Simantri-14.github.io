@@ -178,7 +178,7 @@ document.addEventListener("DOMContentLoaded", function () {
 function logoutSimantri() {
   localStorage.removeItem("simantri_role");
   localStorage.removeItem("simantri_user");
-  window.location.href = "Login.html";
+  window.location.href = "index.html";
 }
 
 /**
@@ -187,15 +187,15 @@ function logoutSimantri() {
 function checkSessionAndPermissions() {
   const currentPath = window.location.pathname;
   const isLoginPage =
-    currentPath.includes("Login") || currentPath.includes("Login.html");
+    currentPath.includes("index") || currentPath.includes("index.html");
   const role = localStorage.getItem("simantri_role");
 
   if (!isLoginPage && !role) {
-    window.location.href = "Login.html";
+    window.location.href = "index.html";
     return;
   }
 
-  const logoutBtns = document.querySelectorAll("a[href*='Login']");
+  const logoutBtns = document.querySelectorAll("a[href*='index']");
   logoutBtns.forEach((btn) => {
     btn.addEventListener("click", function (e) {
       e.preventDefault();
